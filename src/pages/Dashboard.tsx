@@ -31,7 +31,7 @@ const Dashboard: React.FC = () => {
     totalSchools: 0,
     totalBlocks: 0,
     totalClusters: 0,
-  totalPlants: 0,
+  totalbooks: 0,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -42,16 +42,16 @@ const Dashboard: React.FC = () => {
       try {
         setLoading(true);
         const stats = await ApiService.getDashboardStats();
-        // Expect backend later to include total_plants; fallback compute after fetch_all_students if needed
-        let totalPlants = 0;
+        // Expect backend later to include total_books; fallback compute after fetch_all_students if needed
+        let totalbooks = 0;
         try {
-          // Attempt to fetch all students to count plant_image entries (optional extra call)
+          // Attempt to fetch all students to count book_image entries (optional extra call)
           const students = await ApiService.getAllStudents();
-          totalPlants = students.filter(s => s.plant_image && s.plant_image.trim() !== '').length;
+          totalbooks = students.filter(s => s.book_image && s.book_image.trim() !== '').length;
         } catch (e) {
           // ignore counting error
         }
-        setStatsData({ ...stats, totalPlants });
+        setStatsData({ ...stats, totalbooks });
         setError(null);
       } catch (err) {
         console.error('Failed to fetch dashboard data:', err);
@@ -68,7 +68,7 @@ const Dashboard: React.FC = () => {
           totalSchools: 0,
           totalBlocks: 0,
           totalClusters: 0,
-          totalPlants: 0,
+          totalbooks: 0,
         });
       } finally {
         setLoading(false);
@@ -83,14 +83,14 @@ const Dashboard: React.FC = () => {
       name: 'Total Students',
       value: statsData.totalStudents.toString(),
       icon: Users,
-      gradient: 'gradient-card-blue',
+      gradient: 'gradient-card-green',
       link: '/student-details',
     },
     {
       name: 'Total Schools',
       value: statsData.totalSchools.toString(),
       icon: School,
-      gradient: 'gradient-card-purple',
+      gradient: 'gradient-card-green',
       link: '/school-stats',
     },
     {
@@ -100,16 +100,16 @@ const Dashboard: React.FC = () => {
       gradient: 'gradient-card-green',
       link: '/school-stats',
     },
+    // {
+    //   name: 'Total Clusters',
+    //   value: statsData.totalClusters.toString(),
+    //   icon: MapPin,
+    //   gradient: 'gradient-card-orange',
+    //   link: '/school-stats',
+    // },
     {
-      name: 'Total Clusters',
-      value: statsData.totalClusters.toString(),
-      icon: MapPin,
-      gradient: 'gradient-card-orange',
-      link: '/school-stats',
-    },
-    {
-      name: 'Total Plants',
-      value: statsData.totalPlants.toString(),
+      name: 'Total Books',
+      value: statsData.totalbooks.toString(),
       icon: TreePine,
   gradient: 'gradient-card-green',
       link: '/student-details',
@@ -117,11 +117,11 @@ const Dashboard: React.FC = () => {
   ];
 
   const chartData = [
-    { name: 'Students', count: statsData.totalStudents, color: '#3b82f6' },
-    { name: 'Schools', count: statsData.totalSchools, color: '#a855f7' },
-    { name: 'Blocks', count: statsData.totalBlocks, color: '#22c55e' },
-    { name: 'Clusters', count: statsData.totalClusters, color: '#f59e0b' },
-    { name: 'Plants', count: statsData.totalPlants, color: '#16a34a' },
+    { name: 'Students', count: statsData.totalStudents, color: '#52b661ff' },
+    { name: 'Schools', count: statsData.totalSchools, color: '#3ec16cff' },
+    { name: 'Blocks', count: statsData.totalBlocks, color: '#088d39ff' },
+    // { name: 'Clusters', count: statsData.totalClusters, color: '#f59e0b' },
+    { name: 'Books', count: statsData.totalbooks, color: '#025b23ff' },
   ];
 
   console.log("Dashboard - Chart Data for Bars (rendered):", chartData);

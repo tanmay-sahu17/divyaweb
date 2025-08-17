@@ -11,7 +11,7 @@ interface Translations {
 const translations: Translations = {
   en: {
     // --- General / Layout Translations ---
-    appTitle: 'Harihar Admin Panel',
+    appTitle: 'DIVYAPATHSHALA Admin Panel',
     navigation: 'Navigation',
     dashboard: 'Dashboard',
     schoolStats: 'School Stats',

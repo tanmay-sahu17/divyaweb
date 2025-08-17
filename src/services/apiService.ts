@@ -83,7 +83,7 @@ export interface Student {
   school_name: string;
   class: string;
   name_of_tree: string;
-  plant_image: string;
+  book_image: string;
   certificate: string;
   date_time: string;
   udise_code: string;

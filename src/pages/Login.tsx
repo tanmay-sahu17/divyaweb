@@ -17,18 +17,28 @@ const Login = () => {
     const style = document.createElement('style');
     // Injecting CSS directly into the head for a self-contained example.
     // In a larger project, consider a dedicated CSS file or a CSS-in-JS solution.
+
     style.innerHTML = `
       body {
         margin: 0;
         font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(to bottom right, #e6f4ea, #b6e2c1); /* Soft green gradient background */
-        overflow: hidden; /* Prevent scrollbars if content overflows */
+        background: linear-gradient(to bottom right, #2b7540ff, #558a66ff);
+        overflow: hidden;
         position: relative;
-        min-height: 100vh; /* Full viewport height */
+        min-height: 100vh;
         display: flex;
-        align-items: center; /* Center vertically */
-        justify-content: center; /* Center horizontally */
-        perspective: 1000px; /* For potential 3D effects, though not used here */
+        align-items: center;
+        justify-content: center;
+        perspective: 1000px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 0;
+        background: url('/Picture-1.jpg') center center/cover no-repeat;
+        opacity: 0.2;
+        pointer-events: none;
       }
 
       /* --- Login Container & Card Styles --- */
@@ -43,9 +53,9 @@ const Login = () => {
           background: #FFFFFF; /* Clean, solid white background for the card */
           border-radius: 16px; /* Slightly rounded corners for a modern look */
           box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Soft, subtle shadow for depth */
-          padding: 40px;
-          width: 100%;
-          max-width: 450px; /* Increased width for better form layout */
+          padding: 40px; /* Generous padding for a spacious feel */
+          width: 450px;
+          max-width: 650px; /* Increased width for better form layout */
           text-align: center;
           position: relative;
           z-index: 10;
@@ -67,13 +77,18 @@ const Login = () => {
           margin-right: auto;
       }
 
-      .login-title {
-          font-size: 32px;
-          margin-bottom: 25px;
-          color: #2e7d32; /* Dark green color for the title */
-          font-weight: 700;
-          text-shadow: none; /* Removed text glow for a cleaner look */
-      }
+    .login-title {
+      font-size: 32px;
+      margin-bottom: 25px;
+      color: #2e7d32; /* Dark green color for the title */
+      font-weight: 700;
+      text-shadow: none; /* Removed text glow for a cleaner look */
+    }
+    h4.login-title {
+      font-size: 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
 
       /* --- Form Elements --- */
       .login-form {
@@ -229,9 +244,9 @@ const Login = () => {
         password: password.trim(),
       });
 
-      // Login successful
-      login(`admin-${loginData.admin_id}`, 'admin');
-      navigate('/dashboard');
+  // Login successful
+  login(String(loginData.admin_id), 'admin');
+  navigate('/dashboard');
     } catch (error) {
       console.error('Login error:', error);
       
@@ -247,11 +262,12 @@ const Login = () => {
     <div className="login-container">
       <div className="login-card">
         <img
-          src="/logo.png" // Path to your logo image in the public folder
+          src="/harihar.png" // Path to your logo image in the public folder
           alt="Hari Har Pathshala Logo"
           className="login-logo"
         />
-        <h2 className="login-title">Administration Login</h2>
+        <h2 className="login-title">DIVYAPATHSHALA</h2>
+        <h4 className="login-title">Admin Login</h4>
         <form onSubmit={handleLogin} className="login-form">
           <input
             type="text"
@@ -276,7 +292,7 @@ const Login = () => {
           </button>
         </form>
         <div className="login-footer">
-          <p>Hari Har Pathshala</p>
+          <p>DIVYAPATHSHALA  version 1.0.0</p>
         </div>
       </div>
     </div>

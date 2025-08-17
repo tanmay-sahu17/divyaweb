@@ -19,27 +19,16 @@ import {
   ChevronDown
 } from 'lucide-react';
 
-interface Student {
-  name: string;
-  employee_id: string;
-  school_name: string;
-  class: string;
-  name_of_tree: string;
-  plant_image: string;
-  certificate: string;
-  date_time: string;
-  udise_code: string;
-  status: string;
-}
+
 
 const StudentDetails: React.FC = () => {
   const { t } = useLanguage();
   const [udiseCode, setUdiseCode] = useState('');
-  const [students, setStudents] = useState<Student[]>([]);
+  const [students, setStudents] = useState<StudentType[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [searched, setSearched] = useState(false);
-  const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  const [selectedStudent, setSelectedStudent] = useState<StudentType | null>(null);
   const [imageModal, setImageModal] = useState<{ isOpen: boolean; imageUrl: string; title: string }>({
     isOpen: false,
     imageUrl: '',
@@ -95,7 +84,7 @@ const StudentDetails: React.FC = () => {
 
     try {
       const fetchedStudents = await ApiService.getStudentsByUdiseCode(udiseCode.trim());
-      setStudents(fetchedStudents as Student[]);
+  setStudents(fetchedStudents as StudentType[]);
       setError(null);
     } catch (err) {
       console.error('Failed to fetch student data:', err);
@@ -165,7 +154,7 @@ const StudentDetails: React.FC = () => {
               value={udiseCode}
               onChange={(e) => setUdiseCode(e.target.value)}
               onKeyPress={handleKeyPress}
-              placeholder={t('enterUdiseCodePlaceholder')}
+              placeholder="search by  student Name"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 text-lg"
             />
           </div>
@@ -337,19 +326,19 @@ const StudentDetails: React.FC = () => {
                   </div>
                   <div className="flex items-center">
                     <User className="w-4 h-4 mr-2 text-green-600" />
-                    <span><strong>{t('statusLabel')}:</strong> {student.status || 'No Status'}</span>
+                    <span><strong>{t('statusLabel')}:</strong> N/A</span>
                   </div>
                 </div>
 
                 {/* Image Buttons */}
                 <div className="mt-4 flex gap-2">
-                  {student.plant_image && (
+                  {(student as StudentType).book_image && (
                     <button
-                      onClick={() => openImageModal(student.plant_image, `${student.name} - ${t('plantImageLabel')}`)}
+                      onClick={() => openImageModal((student as StudentType).book_image, `${student.name} - ${t('bookImageLabel')}`)}
                       className="flex items-center gap-1 px-3 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors text-xs"
                     >
                       <ImageIcon className="w-4 h-4" />
-                      {t('plantImageLabel')}
+                      {t('bookImageLabel')}
                     </button>
                   )}
                   {student.certificate && (
@@ -467,7 +456,7 @@ const StudentDetails: React.FC = () => {
                     <User className="w-4 h-4 mr-2 flex-shrink-0" />
                     <div className="min-w-0 flex-1">
                       <span className="text-xs font-medium text-indigo-600 block">{t('statusLabel')}</span>
-                      <span className="text-sm font-semibold break-words">{selectedStudent.status || 'No Status'}</span>
+                      <span className="text-sm font-semibold break-words">N/A</span>
                     </div>
                   </div>
                 </div>
@@ -477,13 +466,13 @@ const StudentDetails: React.FC = () => {
                   <div className="min-w-0 flex-1">
                     <span className="text-xs font-medium text-gray-600 block mb-2">{t('uploadedDocuments')}</span>
                     <div className="flex flex-col gap-2">
-                      {selectedStudent.plant_image && (
+                      {(selectedStudent as StudentType).book_image && (
                         <button
-                          onClick={() => openImageModal(selectedStudent.plant_image, `${selectedStudent.name} - ${t('plantImageLabel')}`)}
+                          onClick={() => openImageModal((selectedStudent as StudentType).book_image, `${selectedStudent.name} - ${t('bookImageLabel')}`)}
                           className="flex items-center gap-2 px-3 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors text-xs"
                         >
                           <ImageIcon className="w-3 h-3" />
-                          {t('viewPlantImage')}
+                          {t('viewbookImage')}
                         </button>
                       )}
                       {selectedStudent.certificate && (

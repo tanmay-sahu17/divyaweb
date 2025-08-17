@@ -1,4 +1,6 @@
+
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import Cookies from 'js-cookie';
 
 interface AuthContextType {
   isLoggedIn: boolean;
@@ -15,28 +17,40 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [token, setToken] = useState<string | null>(null);
   const [role, setRole] = useState<string | null>(null);
 
+  // Always sync state with cookies on mount and when cookies change
   useEffect(() => {
-    const storedToken = localStorage.getItem('token');
-    const storedRole = localStorage.getItem('role');
-
-    if (storedToken && storedRole) {
-      setToken(storedToken);
-      setRole(storedRole);
-      setIsLoggedIn(true);
-    }
+    const syncFromCookies = () => {
+      const cookieToken = Cookies.get('token');
+      const cookieRole = Cookies.get('role');
+      console.log('Cookie check:', { cookieToken, cookieRole });
+      if (cookieToken && cookieRole) {
+        setToken(cookieToken);
+        setRole(cookieRole);
+        setIsLoggedIn(true);
+      } else {
+        setToken(null);
+        setRole(null);
+        setIsLoggedIn(false);
+      }
+    };
+    syncFromCookies();
+    // Listen for cookie changes (in case of multi-tab)
+    window.addEventListener('focus', syncFromCookies);
+    // Also check on every mount (for hard refresh)
+    return () => window.removeEventListener('focus', syncFromCookies);
   }, []);
 
   const login = (newToken: string, newRole: string) => {
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('role', newRole);
+    Cookies.set('token', newToken, { expires: 2 }); // 2 days expiry
+    Cookies.set('role', newRole, { expires: 2 });
     setToken(newToken);
     setRole(newRole);
     setIsLoggedIn(true);
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
+    Cookies.remove('token');
+    Cookies.remove('role');
     setToken(null);
     setRole(null);
     setIsLoggedIn(false);

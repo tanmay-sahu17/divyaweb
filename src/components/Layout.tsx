@@ -81,7 +81,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <div className="flex items-center justify-center w-full">
             <div className="text-center">
               <h1 className="text-lg font-semibold text-white">
-                Harihar Admin Panel
+                 Admin Panel
               </h1>
             </div>
           </div>
@@ -143,7 +143,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className="pt-3 pb-4 px-4">
               <div className="text-center">
                 <p className="text-white text-opacity-50 text-xs font-medium">
-                  Powered by SSIPMT Raipur
+                  DIVYAPATHSHALA version 1.0.0
                 </p>
               </div>
             </div>

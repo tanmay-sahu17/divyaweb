@@ -236,7 +236,7 @@ const SchoolStats: React.FC = () => {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search schools by name, district, UDISE code, block, or cluster..."
+              placeholder="Search schools by name, district, block..."
               className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 text-lg"
             />
           </div>
@@ -315,7 +315,7 @@ const SchoolStats: React.FC = () => {
               </div>
 
               {/* Cluster Code Filter */}
-              <div>
+              {/* <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Cluster Code</label>
                 <input
                   type="text"
@@ -324,10 +324,10 @@ const SchoolStats: React.FC = () => {
                   placeholder="Search by cluster code..."
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
-              </div>
+              </div> */}
 
               {/* Cluster Name Filter */}
-              <div>
+              {/* <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Cluster Name</label>
                 <input
                   type="text"
@@ -336,10 +336,10 @@ const SchoolStats: React.FC = () => {
                   placeholder="Search by cluster name..."
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
-              </div>
+              </div> */}
 
               {/* UDISE Code Filter */}
-              <div>
+              {/* <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">UDISE Code</label>
                 <input
                   type="text"
@@ -348,7 +348,7 @@ const SchoolStats: React.FC = () => {
                   placeholder="Search by UDISE code..."
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
-              </div>
+              </div> */}
             </div>
 
             {/* Active Filters Display */}
@@ -433,7 +433,7 @@ const SchoolStats: React.FC = () => {
         </div>
 
         {/* Total Clusters */}
-        <div className="bg-white border-l-4 border-blue-500 p-6 rounded-xl shadow-lg">
+        {/* <div className="bg-white border-l-4 border-blue-500 p-6 rounded-xl shadow-lg">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-blue-600 text-sm font-medium">Total Clusters</p>
@@ -441,7 +441,7 @@ const SchoolStats: React.FC = () => {
             </div>
             <MapPin className="w-12 h-12 text-blue-500" />
           </div>
-        </div>
+        </div> */}
 
         {/* Total Students */}
         <div className="bg-white border-l-4 border-purple-500 p-6 rounded-xl shadow-lg">
@@ -458,7 +458,7 @@ const SchoolStats: React.FC = () => {
       {/* Re-upload Statistics Boxes */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         {/* Never Re-uploaded */}
-        <div className="bg-white border-l-4 border-gray-500 p-6 rounded-xl shadow-lg">
+        {/* <div className="bg-white border-l-4 border-gray-500 p-6 rounded-xl shadow-lg">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-gray-600 text-sm font-medium">Never Re-uploaded</p>
@@ -467,10 +467,10 @@ const SchoolStats: React.FC = () => {
             </div>
             <Camera className="w-12 h-12 text-gray-500" />
           </div>
-        </div>
+        </div> */}
 
         {/* Pending Re-upload */}
-        <div className="bg-white border-l-4 border-orange-500 p-6 rounded-xl shadow-lg">
+        {/* <div className="bg-white border-l-4 border-orange-500 p-6 rounded-xl shadow-lg">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-orange-600 text-sm font-medium">Pending Re-upload</p>
@@ -479,10 +479,10 @@ const SchoolStats: React.FC = () => {
             </div>
             <Clock className="w-12 h-12 text-orange-500" />
           </div>
-        </div>
+        </div> */}
 
         {/* Re-upload Due */}
-        <div className="bg-white border-l-4 border-red-500 p-6 rounded-xl shadow-lg">
+        {/* <div className="bg-white border-l-4 border-red-500 p-6 rounded-xl shadow-lg">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-red-600 text-sm font-medium">Re-upload Due</p>
@@ -491,7 +491,7 @@ const SchoolStats: React.FC = () => {
             </div>
             <AlertTriangle className="w-12 h-12 text-red-500" />
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Loading, Error, No Records Found States */}
@@ -512,7 +512,7 @@ const SchoolStats: React.FC = () => {
               key={index}
               className="bg-white shadow rounded-xl p-6 flex flex-col justify-between"
             >
-              <h3 className="text-lg font-semibold text-green-700 mb-4">{school.udise_code}</h3>
+              {/* <h3 className="text-lg font-semibold text-green-700 mb-4">{school.udise_code}</h3> */}
               <div className="text-sm text-gray-700 space-y-1">
                 <div>
                   <SchoolIcon className="inline mr-2 text-green-600" size={16} />
@@ -574,7 +574,7 @@ const SchoolStats: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="bg-blue-50 p-3 rounded-lg border-l-4 border-blue-400">
+                {/* <div className="bg-blue-50 p-3 rounded-lg border-l-4 border-blue-400">
                   <div className="flex items-center text-blue-800">
                     <IdCard className="w-4 h-4 mr-2 flex-shrink-0" />
                     <div className="min-w-0 flex-1">
@@ -582,7 +582,7 @@ const SchoolStats: React.FC = () => {
                       <span className="text-sm font-semibold break-words">{selectedSchool.udise_code}</span>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <div className="bg-purple-50 p-3 rounded-lg border-l-4 border-purple-400">
                   <div className="flex items-center text-purple-800">
